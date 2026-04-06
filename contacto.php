@@ -9,8 +9,15 @@ require_once 'config.php';
     echo "<h1>Hola, " .($nombre) . "</h1>";
     echo "<h2>Hola, " .($correo) . "</h2>";
     echo "<p>Hola, " .($mensaje) . "</p>";
-    
  }
 
+
+     
+$resultado = mysqli_query($mysqli ,"SELECT * FROM mensajes "); 
+    while($fila = mysqli_fetch_assoc($resultado)){
+    // aquí cada $fila tiene ['nombre'], ['correo'], ['mensaje']
+
+    echo ($fila[ 'nombre']."<br>" . $fila[ 'correo'] . "<br>" . $fila[ 'mensaje']."<hr>");
+    }
  
  ?>
