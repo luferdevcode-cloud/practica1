@@ -16,3 +16,34 @@ PHP recibiendo y sanitizando datos
 INSERT ejecutado y guardado en la DB
 config.php protegido con .gitignore
 Commit y push a GitHub
+
+No sé algo
+    ↓
+Lo busco
+    ↓
+Lo pruebo
+    ↓
+No entiendo por qué funciona
+    ↓
+Pregunto
+
+
+El flujo en palabras simples
+
+Primero, el código va a buscar el archivo config.php y lo carga. Ese archivo tiene los datos para conectarse a la base de datos, sin él nada funciona.
+
+Luego pregunta: ¿el usuario acaba de enviar un formulario?
+
+Si SÍ envió el formulario, hace esto:
+Agarra el nombre que escribió el usuario en el formulario y lo limpia de caracteres peligrosos, luego lo guarda en la variable $nombre. Lo mismo hace con el correo y el mensaje.
+Después toma esas tres variables y las mete dentro de la tabla mensajes en la base de datos. En ese momento el registro queda guardado.
+Luego muestra en pantalla el nombre dentro de un título grande, el correo en un título mediano y el mensaje en un párrafo. Básicamente es una confirmación de lo que el usuario acaba de enviar.
+
+Si NO envió el formulario, se salta todo eso.
+
+Después de eso, sin importar si hubo formulario o no, el código va a la base de datos y pide todos los mensajes que hay guardados.
+Con esos mensajes hace lo siguiente: los recorre uno por uno, y por cada uno muestra en pantalla el nombre, luego un salto de línea, luego el correo, otro salto de línea, luego el mensaje, y finalmente una línea horizontal para separarlo del siguiente.
+Repite eso hasta que no queden más mensajes.
+
+
+En resumen: guarda lo nuevo si llegó algo, y siempre muestra todo lo que hay guardado.

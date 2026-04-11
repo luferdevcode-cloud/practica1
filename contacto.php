@@ -1,15 +1,17 @@
 <?php 
-require_once 'config.php';
- if ($_SERVER["REQUEST_METHOD"] == "POST"){
-    $nombre =htmlspecialchars( $_POST['nombre']);
-    $correo =htmlspecialchars( $_POST['correo']);
-    $mensaje =htmlspecialchars( $_POST['mensaje']);
- mysqli_query($mysqli ,"INSERT INTO mensajes (nombre, correo, mensaje ) VALUES ('$nombre','$correo', '$mensaje')");
+   require_once "config.php";
 
-    echo "<h1>Hola, " .($nombre) . "</h1>";
-    echo "<h2>Hola, " .($correo) . "</h2>";
-    echo "<p>Hola, " .($mensaje) . "</p>";
- }
+   if ($_SERVER["REQUEST_METHOD"]== "POST"){
+      $nombre = htmlspecialchars($_POST['nombre']);
+      $correo = htmlspecialchars($_POST['correo']);
+      $mensaje = htmlspecialchars($_POST['mensaje']);
+
+      mysqli_query($mysqli, "INSERT INTO mensajes (nombre, correo, mensaje) VALUES ('$nombre','$correo','$mensaje')");
+
+      echo "<h1> Hola, ". ($nombre) . "</h1>";
+      echo "<h1> Hola, ". ($correo) . "</h1>";
+      echo "<h1> Hola, ". ($mensaje) . "</h1>";
+   }
 
 
      
